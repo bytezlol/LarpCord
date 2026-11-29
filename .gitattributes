@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.webm binary
+*.woff binary
+*.woff2 binary
+*.exe binary
+*.node binary
+*.dll binary

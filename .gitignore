@@ -1,0 +1,10 @@
+
+node_modules/
+.explorer-data/
+dist/
+dist-test-*/
+others/
+*.log
+.DS_Store
+Thumbs.db
+.explorer-data-test/

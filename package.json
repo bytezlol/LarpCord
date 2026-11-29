@@ -1,0 +1,93 @@
+{
+  "name": "larpcord",
+  "version": "1.0.9003",
+  "private": true,
+  "description": "Larpcord: a customizable desktop client built on the decompiled Discord desktop app",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:debug": "electron . --inspect=5858",
+    "check": "node scripts/check.js",
+    "dist": "electron-builder --win nsis",
+    "release": "electron-builder --win nsis --publish always",
+    "icons": "electron tools/make-icon.js"
+  },
+  "dependencies": {
+    "@sentry/node": "6.0.0",
+    "electron-updater": "^6.8.11",
+    "invariant": "2.2.4",
+    "lodash": "4.17.21",
+    "mkdirp": "^0.5.1",
+    "request": "2.88.0",
+    "rimraf": "^2.6.3",
+    "yauzl": "^2.10.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  },
+  "productName": "Larpcord",
+  "author": "bytez",
+  "build": {
+    "appId": "Larpcord.Larpcord",
+    "productName": "Larpcord",
+    "copyright": "Made by bytez",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "package.json",
+      "src/**/*",
+      "!src/README.md",
+      "assets/**/*",
+      "discord/bootstrap/**/*",
+      "discord/core/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "LarpcordSetup.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Larpcord",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "uninstallDisplayName": "Larpcord"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "bytezlol",
+        "repo": "LarpCord",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/bytezlol/LarpCord#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bytezlol/LarpCord.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bytezlol/LarpCord/issues"
+  }
+}
