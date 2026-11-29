@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in Larpcord doesn't work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check [existing issues](https://github.com/bytezlol/LarpCord/issues) and the [FAQ](https://github.com/bytezlol/LarpCord/blob/main/docs/FAQ.md) first.
+        **Never paste your Discord token, password or email.**
+  - type: input
+    id: version
+    attributes:
+      label: Larpcord version
+      description: Admin panel (Ctrl+Shift+Y) → Overview, or the release you installed.
+      placeholder: "1.0.9003"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run Larpcord?
+      options:
+        - Installed (LarpcordSetup.exe)
+        - From source (npm start)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open User Settings → Larpcord → Badges
+        2. ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console log
+      description: Relevant lines from Admin panel → Console or `%APPDATA%\Larpcord\discord\explorer-console.log`. Check them for personal data first.
+      render: text

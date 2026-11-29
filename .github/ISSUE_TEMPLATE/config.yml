@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/bytezlol/LarpCord/security/advisories/new
+    about: Report security issues privately.
+  - name: Documentation
+    url: https://github.com/bytezlol/LarpCord/tree/main/docs
+    about: Features, installation, building and FAQ.
