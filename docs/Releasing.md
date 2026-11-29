@@ -20,12 +20,7 @@ Pushing a `v*` tag runs [`.github/workflows/release.yml`](../.github/workflows/r
 
 ## 2b. Publish from your PC
 
-Create a [personal access token](https://github.com/settings/tokens) with `repo` scope, then:
-
-```powershell
-$env:GH_TOKEN = "<token>"
-npm run release
-```
+Build with `npm run dist`, then create a release for the tag on GitHub (**Releases → Draft a new release**) and upload `dist/LarpcordSetup.exe`, `dist/LarpcordSetup.exe.blockmap` and `dist/latest.yml`. Publish it (not as a draft).
 
 ## 3. Check
 

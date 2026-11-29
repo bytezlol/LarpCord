@@ -21,7 +21,6 @@ npm start
 | `npm run start:debug` | Same, with the main-process inspector on port 5858 (`chrome://inspect`) |
 | `npm run check` | Syntax-check all Larpcord sources |
 | `npm run dist` | Build `dist/LarpcordSetup.exe` |
-| `npm run release` | Build and publish a GitHub release (needs `GH_TOKEN`, see [Releasing](Releasing.md)) |
 
 Renderer DevTools: **Ctrl+Shift+I** in the Larpcord window.
 

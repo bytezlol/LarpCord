@@ -2,6 +2,7 @@ name: Release
 
 # Push a tag like v1.0.9004 to build the installer and publish a GitHub release.
 # Installed copies of Larpcord pick it up through the update feed (latest.yml).
+# Re-pushing an existing tag replaces that tag's release.
 on:
   push:
     tags: ['v*']
@@ -26,7 +27,18 @@ jobs:
         run: |
           v="$(node -p "require('./package.json').version")"
           [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} does not match package.json version $v"; exit 1; }
-      - name: Build and publish
-        run: npx electron-builder --win nsis --publish always
+      - name: Build installer
+        run: npx electron-builder --win nsis --publish never
+      - name: Publish release
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          # one release per tag: remove earlier ones (the tag itself is kept)
+          while gh release view "$tag" >/dev/null 2>&1; do gh release delete "$tag" --yes; done
+          gh release create "$tag" \
+            dist/LarpcordSetup.exe dist/LarpcordSetup.exe.blockmap dist/latest.yml \
+            --title "Larpcord $tag" \
+            --notes-file .github/release-notes.md \
+            --verify-tag
