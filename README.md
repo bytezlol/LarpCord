@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="logo/larpcord.svg" width="112" alt="Larpcord logo" />
+  <img src="logo/larpcord-512.png" width="180" alt="Larpcord logo" />
   <h1>Larpcord</h1>
   <p><b>A customizable Windows desktop client built on the decompiled Discord desktop app.</b></p>
   <p>
@@ -74,7 +74,7 @@ LarpCord/
 │  ├─ bootstrap/       decompiled Discord bootstrapper (app_bootstrap, splash)
 │  └─ core/            decompiled Discord desktop core
 ├─ docs/               documentation
-├─ logo/               Larpcord logo (SVG and PNG)
+├─ logo/               Larpcord logo (PNG)
 ├─ scripts/            repository scripts (source checks)
 ├─ src/                Larpcord itself
 │  ├─ main.js          launcher: app identity, data folder, window patches, splash
