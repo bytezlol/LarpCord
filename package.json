@@ -1,6 +1,6 @@
 {
   "name": "larpcord",
-  "version": "1.0.9003",
+  "version": "1.0.9004",
   "private": true,
   "description": "Larpcord: a customizable desktop client built on the decompiled Discord desktop app",
   "main": "src/main.js",

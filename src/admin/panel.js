@@ -215,7 +215,6 @@ function install(ipc) {
     orbs: { label: 'Orbs', group: 'Larp', render: renderOrbs },
     username: { label: 'Username', group: 'Larp', render: renderUsername },
     logger: { label: 'Deleted Messages', group: 'Larp', render: renderLogger },
-    voice: { label: 'Voice Messages', group: 'Larp', render: renderVoice },
     ipc: { label: 'IPC Monitor', group: 'Diagnostics', render: renderIpc, live: true },
     api: { label: 'API Requests', group: 'Diagnostics', render: renderApi },
     console: { label: 'Console', group: 'Diagnostics', render: renderConsole, poll: 1500 },
@@ -472,7 +471,7 @@ function install(ipc) {
   // Implemented in admin/page-larp.js (runs in the page). Settings live in the same file as
   // the badges (explorer-badges.json, "larp" block).
   let larpStatus = {};
-  const LARP_PAGES = ['orbs', 'username', 'logger', 'voice'];
+  const LARP_PAGES = ['orbs', 'username', 'logger'];
   window.addEventListener('explorer-larp-status', (e) => {
     try { larpStatus = JSON.parse(e.detail); } catch (_) { return; }
     const el = contentEl.querySelector('[data-larp-status]');
@@ -497,8 +496,7 @@ function install(ipc) {
     const rows = {
       orbs: [['Balance responses changed', String(s.orbsPatched || 0)]],
       username: [['Real username', s.realUsername || 'not seen yet'], ['Live connection hooked', s.gateway ? 'yes' : 'not yet'], ['Places renamed', String(s.renamed || 0)]],
-      logger: [['Live connection hooked', s.gateway ? 'yes' : 'not yet'], ['Deleted messages kept', String(s.deletedCaught || 0) + ' this session']],
-      voice: [['Voice messages changed', String(s.voicePatched || 0) + ' this session']]
+      logger: [['Live connection hooked', s.gateway ? 'yes' : 'not yet'], ['Deleted messages kept', String(s.deletedCaught || 0) + ' this session']]
     }[page];
     return h('div', { class: 'card', 'data-larp-status': '' }, h('div', { class: 'kv' },
       rows.flatMap(([k, v]) => [h('div', { class: 'k', text: k }), h('div', { class: 'v', text: v })])));
@@ -544,22 +542,6 @@ function install(ipc) {
       larpStatusCard('logger'),
       lrow('Show deleted messages', 'Takes effect immediately for new deletions.', switchEl(c.enabled, (v) => larpSave('logger', { enabled: v }, v ? 'Deleted messages will stay visible.' : 'Deleted messages will disappear normally.'))),
       lrow('Ignore my own deletions', 'Messages you delete yourself still disappear.', switchEl(c.ignoreSelf !== false, (v) => larpSave('logger', { ignoreSelf: v })))
-    ];
-  }
-
-  async function renderVoice() {
-    const c = (await larpCfg()).voice;
-    const hours = h('input', { type: 'text', class: 'setting-input', value: String(c.hours || 100000), inputmode: 'decimal' });
-    const secsLabel = h('div', { class: 'row-desc', style: 'margin-top:6px' });
-    const paint = () => { const hv = Number(hours.value) || 0; secsLabel.textContent = '= ' + Math.round(hv * 3600).toLocaleString() + ' seconds shown on the player'; };
-    paint();
-    hours.addEventListener('input', paint);
-    hours.addEventListener('change', () => larpSave('voice', { hours: Number(hours.value) || 0 }, 'Saved.'));
-    return [
-      h('div', { class: 'notice' }, h('span', { class: 'grow', text: 'Not client-side: this changes the length Discord stores for voice messages you send, so everyone in the chat sees it. It means sending tampered data from your account, which breaks Discord\'s Terms and could get your account flagged. Discord may also check the real length, in which case nothing changes. The audio itself is not changed.' })),
-      larpStatusCard('voice'),
-      lrow('Fake voice message length', 'Applies to voice messages you record and send while this is on.', switchEl(c.enabled, (v) => larpSave('voice', { enabled: v, hours: Number(hours.value) || 0 }, v ? 'On. Your next voice message will use the fake length.' : 'Off.'))),
-      h('div', { class: 'row' }, h('div', { class: 'row-main' }, h('div', { class: 'row-title', text: 'Length in hours' }), secsLabel), hours)
     ];
   }
 
@@ -863,7 +845,7 @@ function install(ipc) {
   // the selected category also shows its pages). Larpcord is a copy of a collapsed entry
   // plus its own page list styled like Discord's. Content: the Larp pages render over
   // Discord's settings content area, so they look like a normal settings page.
-  const SETTINGS_PAGES = ['badges', 'orbs', 'username', 'logger', 'voice'];
+  const SETTINGS_PAGES = ['badges', 'orbs', 'username', 'logger'];
   const ATTR = 'data-settings-sidebar-item';
   let dumped = false;
   function shapeOf(el, depth) {

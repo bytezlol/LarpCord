@@ -4,6 +4,11 @@ All notable changes to Larpcord are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.0.9004] - 2026-11-29
+
+### Removed
+- **Voice Messages** page in the Larpcord settings (the fake voice message length). It wasn't client-side: it changed what Discord stores for everyone. Recording voice messages still works.
+
 ## [1.0.9003] - 2026-11-29
 
 First public build.
@@ -18,5 +23,6 @@ First public build.
 - Own app identity: Larpcord name, purple icon, taskbar entry, Start menu search, splash screen credit.
 - One-click Windows installer (`LarpcordSetup.exe`) and automatic updates through GitHub Releases, using Discord's green update button.
 
-[Unreleased]: https://github.com/bytezlol/LarpCord/compare/v1.0.9003...HEAD
+[Unreleased]: https://github.com/bytezlol/LarpCord/compare/v1.0.9004...HEAD
+[1.0.9004]: https://github.com/bytezlol/LarpCord/compare/v1.0.9003...v1.0.9004
 [1.0.9003]: https://github.com/bytezlol/LarpCord/releases/tag/v1.0.9003

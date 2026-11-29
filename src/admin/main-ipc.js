@@ -198,12 +198,11 @@ handlers.getBadges = () => readBadges();
 // Larp features (page-larp.js). Everything off by default.
 function normalizeLarp(l) {
   l = l && typeof l === 'object' ? l : {};
-  const o = l.orbs || {}, u = l.username || {}, g = l.logger || {}, v = l.voice || {};
+  const o = l.orbs || {}, u = l.username || {}, g = l.logger || {};
   return {
     orbs: { enabled: !!o.enabled, amount: Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(Number(o.amount) || 0))) },
     username: { enabled: !!u.enabled, value: typeof u.value === 'string' ? u.value.slice(0, 4000) : '' },
-    logger: { enabled: !!g.enabled, ignoreSelf: g.ignoreSelf !== false },
-    voice: { enabled: !!v.enabled, hours: Math.max(0, Math.min(10000000, Number(v.hours) || 0)) }
+    logger: { enabled: !!g.enabled, ignoreSelf: g.ignoreSelf !== false }
   };
 }
 

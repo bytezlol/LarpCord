@@ -6,8 +6,6 @@
 //   Username         your username, on your screen only
 //   Deleted messages messages others delete stay visible, marked "(deleted)";
 //                    kept in memory only, gone after a reload
-//   Voice duration   NOT client-side: changes the length Discord stores for voice
-//                    messages you send, so everyone sees it (opt-in, see panel warning)
 //
 // The gateway (live events) is decoded by Discord's own JSONEncoding.unpack, which calls
 // JSON.parse on the decompressed text; a thin JSON.parse wrapper sees each dispatch
@@ -15,7 +13,7 @@
 
 function larpHook(api) {
   const L = () => (api.getCfg().larp || {});
-  const st = { myId: null, realUsername: null, gateway: false, renamed: 0, deletedCaught: 0, voicePatched: 0, orbsPatched: 0 };
+  const st = { myId: null, realUsername: null, gateway: false, renamed: 0, deletedCaught: 0, orbsPatched: 0 };
   let reportTimer = null;
   function report() {
     clearTimeout(reportTimer);
@@ -142,33 +140,6 @@ function larpHook(api) {
       st.orbsPatched++;
       report();
       return JSON.stringify(data);
-    }
-  });
-
-  // ---- voice message duration (sent to Discord; opt-in) -------------------------
-  const IS_VOICE_MESSAGE = 8192;
-  function patchVoicePayload(payload) {
-    const v = L().voice;
-    if (!v || !v.enabled || !payload || !(payload.flags & IS_VOICE_MESSAGE) || !Array.isArray(payload.attachments)) return false;
-    const secs = Math.max(1, Math.round((Number(v.hours) || 0) * 3600));
-    let n = 0;
-    for (const a of payload.attachments) {
-      if (a && 'duration_secs' in a) { a.duration_secs = secs; n++; }
-    }
-    return n > 0;
-  }
-  api.extra.requests.push({
-    method: 'POST',
-    re: /\/api\/v\d+\/channels\/\d+\/messages(?:[?#]|$)/,
-    fn(url, body) {
-      if (typeof body === 'string' && body[0] === '{') {
-        const payload = realParse(body);
-        if (patchVoicePayload(payload)) { st.voicePatched++; report(); return JSON.stringify(payload); }
-      } else if (typeof FormData !== 'undefined' && body instanceof FormData && typeof body.get('payload_json') === 'string') {
-        const payload = realParse(body.get('payload_json'));
-        if (patchVoicePayload(payload)) { body.set('payload_json', JSON.stringify(payload)); st.voicePatched++; report(); }
-      }
-      return body;
     }
   });
 

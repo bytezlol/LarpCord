@@ -12,7 +12,6 @@ Open **User Settings** (the gear next to your name). At the top of the sidebar i
 | **Orbs** | Show any Orbs balance (can't be spent: Discord still has your real balance) |
 | **Username** | Change your @username on your screen, with no length or character limits |
 | **Deleted Messages** | Messages others delete stay visible, marked *(deleted)* in red. Kept in memory only |
-| **Voice Messages** | Voice message options (see below) |
 
 The pages open in the settings content area. The first time per window load you're asked for the **Larpcord password** in a dialog styled like Discord's *Add Account* window. **Back** returns to Discord's settings.
 
