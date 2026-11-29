@@ -13,7 +13,7 @@
     "icons": "electron tools/make-icon.js"
   },
   "dependencies": {
-    "@sentry/node": "6.0.0",
+    "@sentry/node": "11.19.0",
     "electron-updater": "^6.8.11",
     "invariant": "2.2.4",
     "lodash": "4.17.21",
