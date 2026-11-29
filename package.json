@@ -79,7 +79,11 @@
         "repo": "LarpCord",
         "releaseType": "release"
       }
-    ]
+    ],
+    "releaseInfo": {
+      "releaseName": "Larpcord v${version}",
+      "releaseNotesFile": ".github/release-notes.md"
+    }
   },
   "license": "MIT",
   "homepage": "https://github.com/bytezlol/LarpCord#readme",
