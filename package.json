@@ -18,7 +18,7 @@
     "invariant": "2.2.4",
     "lodash": "4.17.21",
     "mkdirp": "^0.5.1",
-    "request": "2.88.0",
+    "request": "2.88.2",
     "rimraf": "^2.6.3",
     "yauzl": "^2.10.0"
   },
