@@ -16,7 +16,7 @@
     "@sentry/node": "6.0.0",
     "electron-updater": "^6.8.11",
     "invariant": "2.2.4",
-    "lodash": "4.17.21",
+    "lodash": "4.18.1",
     "mkdirp": "^0.5.1",
     "request": "2.88.0",
     "rimraf": "^2.6.3",
